@@ -18,9 +18,13 @@ void AddFileItem(AppContext& ctx, HMENU menu, const std::wstring& path);
 
 void PopulateSubmenu(AppContext& ctx, HMENU menu, const std::wstring& path);
 HMENU BuildMenu(AppContext& ctx);
+HMENU BuildFolderMenu(AppContext& ctx);
+HMENU BuildManagementMenu(AppContext& ctx);
 
-// Builds, tracks and dispatches the tray menu.
-void ShowTrayMenu(AppContext& ctx, HWND owner, POINT point);
+// Builds, tracks and dispatches the tray menu. "Folders" is left-click only;
+// "Management" keeps right-button activation for the remaining commands.
+void ShowTrayMenu(AppContext& ctx, HWND owner, POINT point,
+                  TrayMenuKind kind = TrayMenuKind::Full);
 
 // Clears the bookkeeping and frees the menu brushes.
 void ResetMenuState(AppContext& ctx);

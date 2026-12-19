@@ -33,9 +33,11 @@ LRESULT CALLBACK MainWndProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPar
             if (event == WM_RBUTTONUP || event == WM_CONTEXTMENU) {
                 POINT point = {};
                 GetCursorPos(&point);
-                ShowTrayMenu(*ctx, hwnd, point);
-            } else if (event == WM_LBUTTONDBLCLK) {
-                OpenFirstFolder(hwnd);
+                ShowTrayMenu(*ctx, hwnd, point, TrayMenuKind::Management);
+            } else if (event == WM_LBUTTONUP) {
+                POINT point = {};
+                GetCursorPos(&point);
+                ShowTrayMenu(*ctx, hwnd, point, TrayMenuKind::Folders);
             }
             return 0;
         }

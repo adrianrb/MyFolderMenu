@@ -8,6 +8,7 @@ Native C++ port of the original C# WinForms version of MyFolderMenu. Uses only t
 ## Features
 
 - System tray icon, no main window and no taskbar entry.
+- Left-click the tray icon to open the folder list; right-click for management commands.
 - Menu with configured folders; submenus loaded on demand (lazy).
 - Folders first, files second, both in alphabetical order.
 - Real shell icons for folders and files.
@@ -27,7 +28,7 @@ Native C++ port of the original C# WinForms version of MyFolderMenu. Uses only t
 ```text
 MyFolderMenu/
 ├── CMakeLists.txt              # build, tests, install, and CPack
-├── version.txt                 # single source of version (1.0.0)
+├── version.txt                 # single source of version (1.1.0)
 ├── build_msvc.bat              # x64 build with MSVC (static CRT)
 ├── build_mingw.bat             # x64 build with MinGW-w64 (static linking)
 ├── build.sh                    # MinGW cross-compile from WSL/Linux
@@ -93,7 +94,7 @@ tests\run_tests.ps1 -BuildDir build-msvc
 
 The script runs unit tests (`mfm_tests.exe`) first, followed by integration tests that run the actual binary and verify:
 
-- version resource 1.0.0 and x64 GUI PE header;
+- version resource 1.1.0 and x64 GUI PE header;
 - default config creation and `folders.json` migration;
 - invalid JSON/INI and preservation of existing configuration;
 - Settings/About dialogs, including cancellation;
@@ -110,7 +111,7 @@ On WSL, `tests/run_tests.sh` compiles with MinGW and runs both suites.
 MyFolderMenu.exe
 ```
 
-The app starts directly in the tray. Right-click the tray icon to open the menu; double-click opens the first available folder.
+The app starts directly in the tray. Left-click the tray icon to open the folder list (folders and files are activated with the left mouse button only). Right-click the tray icon to open the management menu (`Pastas`, `Configurações...`, `Sobre`, `Sair`), which keeps right-button activation.
 
 ## Configuration
 
@@ -156,7 +157,7 @@ MyFolderMenu.exe --about
 tools\package_release.ps1 -BuildDir build-msvc
 ```
 
-Generates `release\MyFolderMenu-1.0.0-win64.zip` (executable + README + version + notes) and `release\SHA256SUMS.txt`.
+Generates `release\MyFolderMenu-1.1.0-win64.zip` (executable + README + version + notes) and `release\SHA256SUMS.txt`.
 
 ## Differences from the C# Version
 

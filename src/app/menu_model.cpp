@@ -148,7 +148,9 @@ void PopulateSubmenu(AppContext& ctx, HMENU menu, const std::wstring& path) {
     }
 }
 
-HMENU BuildMenu(AppContext& ctx) {
+namespace {
+
+HMENU CreateRootMenu(AppContext& ctx) {
     AppSettings settings = LoadSettings();
     ctx.hideExtensions = settings.hideFileExtensions;
     ctx.menuDark = IsDarkTheme(settings.theme);
@@ -162,8 +164,11 @@ HMENU BuildMenu(AppContext& ctx) {
 
     HMENU root = CreatePopupMenu();
     ApplyMenuInfo(ctx, root);
+    return root;
+}
 
-    std::vector<std::wstring> folders = LoadFolders();
+void AppendFolderItems(AppContext& ctx, HMENU root,
+                       const std::vector<std::wstring>& folders) {
     int available = 0;
     for (const std::wstring& folder : folders) {
         if (DirectoryExists(folder)) {
@@ -174,8 +179,10 @@ HMENU BuildMenu(AppContext& ctx) {
     if (available == 0) {
         AddMenuItem(ctx, root, L"Nenhuma pasta configurada", nullptr, nullptr, true, MenuAction());
     }
-    AddSeparator(ctx, root);
+}
 
+void AppendManagementItems(AppContext& ctx, HMENU root,
+                           const std::vector<std::wstring>& folders) {
     HMENU manage = CreatePopupMenu();
     ApplyMenuInfo(ctx, manage);
     MenuAction add;
@@ -210,16 +217,43 @@ HMENU BuildMenu(AppContext& ctx) {
     MenuAction exitAction;
     exitAction.type = ActionType::ExitApp;
     AddMenuItem(ctx, root, L"Sair", nullptr, nullptr, false, exitAction);
+}
 
+} // namespace
+
+HMENU BuildMenu(AppContext& ctx) {
+    HMENU root = CreateRootMenu(ctx);
+    std::vector<std::wstring> folders = LoadFolders();
+    AppendFolderItems(ctx, root, folders);
+    AddSeparator(ctx, root);
+    AppendManagementItems(ctx, root, folders);
     return root;
 }
 
-void ShowTrayMenu(AppContext& ctx, HWND owner, POINT point) {
-    HMENU root = BuildMenu(ctx);
+HMENU BuildFolderMenu(AppContext& ctx) {
+    HMENU root = CreateRootMenu(ctx);
+    AppendFolderItems(ctx, root, LoadFolders());
+    return root;
+}
+
+HMENU BuildManagementMenu(AppContext& ctx) {
+    HMENU root = CreateRootMenu(ctx);
+    AppendManagementItems(ctx, root, LoadFolders());
+    return root;
+}
+
+void ShowTrayMenu(AppContext& ctx, HWND owner, POINT point, TrayMenuKind kind) {
+    HMENU root = kind == TrayMenuKind::Folders
+        ? BuildFolderMenu(ctx)
+        : (kind == TrayMenuKind::Management
+            ? BuildManagementMenu(ctx)
+            : BuildMenu(ctx));
     SetForegroundWindow(owner);
-    UINT command = TrackPopupMenuEx(root,
-                                    TPM_RETURNCMD | TPM_RIGHTBUTTON | TPM_LEFTALIGN | TPM_TOPALIGN,
-                                    point.x, point.y, owner, nullptr);
+    UINT flags = TPM_RETURNCMD | TPM_LEFTALIGN | TPM_TOPALIGN;
+    if (kind != TrayMenuKind::Folders) {
+        flags |= TPM_RIGHTBUTTON;
+    }
+    UINT command = TrackPopupMenuEx(root, flags, point.x, point.y, owner, nullptr);
     PostMessageW(owner, WM_NULL, 0, 0);
 
     MenuAction action;

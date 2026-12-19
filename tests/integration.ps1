@@ -285,10 +285,10 @@ function Write-TestIni {
 # Testes estaticos
 # ---------------------------------------------------------------------------
 
-Invoke-Test "Recurso de versao 1.0.0" {
+Invoke-Test "Recurso de versao 1.1.0" {
     $info = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($script:ExePath)
-    Assert-Equal $info.FileVersion "1.0.0" "FileVersion"
-    Assert-Equal $info.ProductVersion "1.0.0" "ProductVersion"
+    Assert-Equal $info.FileVersion "1.1.0" "FileVersion"
+    Assert-Equal $info.ProductVersion "1.1.0" "ProductVersion"
     Assert-Equal $info.ProductName "MyFolderMenu" "ProductName"
     Assert-Equal $info.CompanyName "adrian.barbosa@gmail.com" "CompanyName"
 }
@@ -392,7 +392,7 @@ Invoke-Test "Dialogo Sobre mostra nome, versao e copyright" {
 
     $texts = [MfmTestNative]::ChildTexts($window)
     Assert-Condition ($texts -contains "MyFolderMenu") "Nome do aplicativo ausente"
-    Assert-Condition (($texts | Where-Object { $_ -like "Versão 1.0.0*" }).Count -gt 0) "Versao 1.0.0 ausente"
+    Assert-Condition (($texts | Where-Object { $_ -like "Versão 1.1.0*" }).Count -gt 0) "Versao 1.1.0 ausente"
     Assert-Condition (($texts | Where-Object { $_ -like "*(2026) Copyleft by adrian.barbosa@gmail.com*" }).Count -gt 0) "Copyright ausente"
     Assert-Condition ($texts -contains "OK") "Botao OK ausente"
     Close-And-Wait $window $process

@@ -10,6 +10,7 @@ runtime adicional (não precisa de .NET instalado).
 ## Funcionalidades
 
 - Ícone na bandeja do sistema, sem janela principal e sem entrada na barra de tarefas.
+- Clique esquerdo na bandeja abre a lista de pastas; clique direito abre os comandos de gestão.
 - Menu com as pastas configuradas; submenus carregados sob demanda (lazy).
 - Pastas primeiro, arquivos depois, ambos em ordem alfabética.
 - Ícones reais do shell para pastas e arquivos.
@@ -29,7 +30,7 @@ runtime adicional (não precisa de .NET instalado).
 ```text
 MyFolderMenu/
 ├── CMakeLists.txt              # build, testes, install e CPack
-├── version.txt                 # fonte única da versão (1.0.0)
+├── version.txt                 # fonte única da versão (1.1.0)
 ├── build_msvc.bat              # build x64 com MSVC (CRT estática)
 ├── build_mingw.bat             # build x64 com MinGW-w64 (link estático)
 ├── build.sh                    # cross-compile MinGW a partir do WSL/Linux
@@ -99,7 +100,7 @@ tests\run_tests.ps1 -BuildDir build-msvc
 O script executa primeiro os testes unitários (`mfm_tests.exe`) e depois os
 testes de integração, que abrem o executável real e verificam:
 
-- recurso de versão 1.0.0 e cabeçalho PE x64 GUI;
+- recurso de versão 1.1.0 e cabeçalho PE x64 GUI;
 - criação da configuração padrão e migração do `folders.json`;
 - JSON/INI inválidos e preservação de configuração existente;
 - diálogos Configurações/Sobre, inclusive cancelamento;
@@ -117,8 +118,10 @@ No WSL, `tests/run_tests.sh` compila com MinGW e executa as duas suítes.
 MyFolderMenu.exe
 ```
 
-O aplicativo inicia direto na bandeja. Clique com o botão direito no ícone para
-abrir o menu; duplo clique abre a primeira pasta disponível.
+O aplicativo inicia direto na bandeja. Clique com o botão esquerdo no ícone para
+abrir a lista de pastas (pastas e arquivos são ativados apenas com o botão
+esquerdo). Clique com o botão direito para abrir o menu de gestão (`Pastas`,
+`Configurações...`, `Sobre`, `Sair`), que continua aceitando o botão direito.
 
 ## Configuração
 
@@ -166,7 +169,7 @@ MyFolderMenu.exe --about
 tools\package_release.ps1 -BuildDir build-msvc
 ```
 
-Gera `release\MyFolderMenu-1.0.0-win64.zip` (executável + README + versão +
+Gera `release\MyFolderMenu-1.1.0-win64.zip` (executável + README + versão +
 notas) e `release\SHA256SUMS.txt`.
 
 ## Diferenças em relação à versão C#

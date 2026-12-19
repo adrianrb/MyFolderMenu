@@ -2,7 +2,7 @@
 
 ## Status
 
-- Versão **1.0.0**, funcional e testada.
+- Versão **1.1.0**, funcional e testada.
 - Repositório independente da versão C# original; a árvore `cpp/` do repositório
   C# antigo foi substituída por este projeto.
 - Branch principal: `master`. Builds gerados (`build*/`, `release/`) são ignorados.
@@ -67,4 +67,4 @@ No WSL: `tests/run_tests.sh` (compila MinGW e roda as duas suítes).
 2. `build_msvc.bat`
 3. `tests\run_tests.ps1 -BuildDir build-msvc`
 4. `tools\package_release.ps1 -BuildDir build-msvc`
-5. Publicar `release\MyFolderMenu-1.0.0-win64.zip` + `SHA256SUMS.txt`.
+5. Publicar `release\MyFolderMenu-1.1.0-win64.zip` + `SHA256SUMS.txt`.

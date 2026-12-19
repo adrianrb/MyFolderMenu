@@ -21,6 +21,12 @@ struct MenuAction {
     std::wstring path;
 };
 
+enum class TrayMenuKind {
+    Full,
+    Folders,
+    Management,
+};
+
 struct MenuItemData {
     std::wstring text;
     HICON icon = nullptr;
